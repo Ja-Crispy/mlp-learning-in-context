@@ -1,0 +1,30 @@
+# Novel task experiment configuration
+
+experiment_name: "novel_task_modular_arithmetic"
+
+# Task configuration
+task_type: "modular_add"  # "modular_add", "parity", "composition"
+input_dim: 8  # For parity and composition
+modulus: 10  # For modular arithmetic
+context_len: 8
+
+# Model configuration
+hidden_dims: [128, 128]
+dropout: 0.0
+
+# Training configuration
+batch_size: 256
+max_steps: 50000
+lr: 0.001
+weight_decay: 0.01
+warmup_steps: 1000
+
+# Logging
+eval_every: 500
+log_every: 50
+save_every: 10000
+checkpoint_dir: "./checkpoints/novel_task"
+
+# Wandb
+use_wandb: false
+wandb_project: "mlp-in-context-novel"

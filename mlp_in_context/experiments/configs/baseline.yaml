@@ -1,0 +1,35 @@
+# Baseline replication experiment configuration
+
+experiment_name: "baseline_mlp_regression"
+
+# Data configuration
+input_dim: 8
+context_len: 8
+noise_std: 0.1
+task_distribution: "unrestricted"  # or "finite"
+num_tasks: 100  # for finite distribution
+
+# Model configuration
+hidden_dims: [64, 64]  # Two-layer MLP with 64 hidden units
+dropout: 0.0
+
+# Training configuration
+batch_size: 256
+max_steps: 50000
+lr: 0.001
+weight_decay: 0.01
+optimizer: "adamw"
+scheduler: "cosine"
+warmup_steps: 1000
+gradient_clip: 1.0
+mixed_precision: true
+
+# Logging and checkpointing
+eval_every: 500
+log_every: 50
+save_every: 10000
+checkpoint_dir: "./checkpoints/baseline"
+
+# Wandb
+use_wandb: false
+wandb_project: "mlp-in-context"

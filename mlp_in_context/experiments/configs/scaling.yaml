@@ -1,0 +1,30 @@
+# Scaling analysis experiment configuration
+
+# Data configuration
+input_dim: 8
+context_len: 8
+noise_std: 0.1
+task_distribution: "unrestricted"
+batch_size: 256
+
+# Scaling parameters
+model_types: ["mlp", "mixer", "transformer"]
+hidden_dims: [32, 64, 128, 256]
+num_layers: [1, 2, 3]
+
+# Training configuration
+max_steps: 30000
+lr: 0.001
+weight_decay: 0.01
+warmup_steps: 500
+
+# Logging
+eval_every: 1000
+log_every: 100
+save_every: 10000
+checkpoint_dir: "./checkpoints/scaling"
+results_dir: "./results"
+
+# Wandb
+use_wandb: false
+wandb_project: "mlp-in-context-scaling"
